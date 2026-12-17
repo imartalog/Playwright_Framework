@@ -1,5 +1,5 @@
 from pages.installation_page import InstallationPage
-
+import pytest
 import re
 
 from playwright.sync_api import Page, expect
@@ -119,3 +119,15 @@ def test_forward_to_docs(home, page):
     expect(page).to_have_url(
         re.compile(r"https://playwright\.dev/docs/")
     )
+
+@pytest.mark.parametrize("link_name", ["Get started", "Docs", "Search"])
+def test_navigation_links_visible(home, link_name):
+    home.open_homepage()
+
+    links = {
+    "Get started": home.get_started_link,
+    "Docs": home.docs_link,
+    "Star": home.star_link
+}
+
+    expect(links[link_name]).to_be_visible()    
