@@ -103,3 +103,19 @@ def test_click_docs(home, page):
     page.go_back()
 
     expect(page).to_have_url("https://playwright.dev/")    
+
+def test_forward_to_docs(home, page):
+    home.open_homepage()
+    home.click_docs()
+
+    expect(page).to_have_url(
+        re.compile(r"https://playwright\.dev/docs/")
+    )
+
+    page.go_back()
+    expect(page).to_have_url("https://playwright.dev/")
+
+    page.go_forward()
+    expect(page).to_have_url(
+        re.compile(r"https://playwright\.dev/docs/")
+    )
